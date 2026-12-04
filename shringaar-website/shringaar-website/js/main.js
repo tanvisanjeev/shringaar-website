@@ -63,7 +63,7 @@
   var grid = document.getElementById('product-grid');
   if (grid) {
     var filters = document.querySelectorAll('.filter');
-    var labels = { ad: 'AD Jewels', colour: 'Coloured Stones', traditional: 'Traditional', kundan: 'Kundan & Pearl', earrings: 'Earrings', kashmiri: 'Kashmiri', watches: 'Kashmiri Watches', bracelets: 'Bracelets', rings: 'Rings', hand: 'Bracelets & Rings' };
+    var labels = { ad: 'AD Jewels', colour: 'Coloured Stones', traditional: 'Traditional Jewellery', kundan: 'Kundan & Pearl', earrings: 'Earrings', kashmiri: 'Kashmiri', watches: 'Kashmiri Watches', bracelets: 'Bracelets', rings: 'Rings', hand: 'Bracelets & Rings' };
 
     function card(p) {
       return '<article class="card">' +
@@ -95,13 +95,28 @@
     render(labels[start] ? start : 'all');
   }
 
+  // Home page: new launches
+  var feat = document.getElementById('featured-grid');
+  if (feat) {
+    var picks = P.filter(function (p) { return p.featured; });
+    if (!picks.length) picks = P.slice(0, 4);
+    feat.innerHTML = picks.slice(0, 8).map(function (p) {
+      return '<article class="card">' +
+        '<a class="card-img" href="' + pageUrl(p) + '"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" width="400" height="533"></a>' +
+        '<a class="card-name" href="' + pageUrl(p) + '">' + esc(p.name) + '</a>' +
+        '<span class="card-price">' + price(p) + '</span>' +
+        '<a class="btn btn-line" target="_blank" rel="noopener" href="' + waLink(orderMsg(p)) + '">' + WA_ICON + 'Order on WhatsApp</a>' +
+        '</article>';
+    }).join('');
+  }
+
   // Product page
   var holder = document.getElementById('product');
   if (holder) {
     var id = new URLSearchParams(location.search).get('id');
     var p = P.filter(function (x) { return x.id === id; })[0];
     if (!p) {
-      holder.innerHTML = '<div class="empty" style="width:100%;padding:80px 0"><h1>This piece isn’t here anymore</h1><p>It may have sold out. Browse the latest pieces instead.</p><a class="btn btn-dark" href="index.html#shop">See all jewellery</a></div>';
+      holder.innerHTML = '<div class="empty" style="width:100%;padding:80px 0"><h1>This piece isn’t here anymore</h1><p>It may have sold out. Browse the latest pieces instead.</p><a class="btn btn-dark" href="shop.html">See all jewellery</a></div>';
     } else {
       document.title = p.name + ' – Shringaar';
       var cr = document.getElementById('crumb-name'); if (cr) cr.textContent = p.name;

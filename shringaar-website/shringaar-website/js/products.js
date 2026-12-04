@@ -8,6 +8,7 @@
    type        e.g. "Necklace set", "Choker set", "Earrings"
    collection  any of: "ad", "colour", "traditional", "kundan", "earrings",
                "kashmiri", "watches", "bracelets", "rings"
+   featured    true = shown in "New launches" on the home page (pick 4)
    hidden      true = not shown on the website yet (e.g. waiting for a photo)
    images      (optional) extra photos for the product page, e.g.
                ["images/a.jpg", "images/a-2.jpg"]
@@ -19,6 +20,7 @@
 window.PRODUCTS = [
   {
     id: "royal-sapphire-cascade",
+    featured: true, // shown in "New launches" on the home page
     name: "Royal Sapphire Cascade Set",
     type: "Necklace set",
     collection: ["ad", "colour"],
@@ -100,6 +102,7 @@ window.PRODUCTS = [
   /* ---------- Traditional ---------- */
   {
     id: "rani-haar-beaded",
+    featured: true, // shown in "New launches" on the home page
     name: "Rani Haar Beaded Set",
     type: "Long necklace set",
     collection: ["traditional"],
@@ -192,6 +195,7 @@ window.PRODUCTS = [
   /* ---------- Earrings (Kashmiri style) ---------- */
   {
     id: "emerald-peacock-ghungroo-earrings",
+    featured: true, // shown in "New launches" on the home page
     name: "Emerald Peacock Ghungroo Earrings",
     type: "Earrings",
     collection: ["earrings", "kashmiri"],
@@ -295,6 +299,7 @@ window.PRODUCTS = [
   /* ---------- New watches & bracelets ---------- */
   {
     id: "pink-tulip-chain-kashmiri-watch",
+    featured: true, // shown in "New launches" on the home page
     name: "Pink Tulip Chain Kashmiri Watch",
     type: "Watch",
     collection: ["watches", "kashmiri"],
