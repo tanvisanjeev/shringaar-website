@@ -59,3 +59,5 @@ To hide the AI chat completely, set `stylistEnabled: false` in `js/config.js`.
 - [ ] `contact.html`: your delivery cut-off time and returns policy (replace the [square brackets])
 - [ ] `about.html`: Deepika's story
 - [ ] Test every "Order on WhatsApp" button from your phone
+
+
